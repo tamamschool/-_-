@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهمة مستحيلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="quiz.html">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية بناتية ناعمة */
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e9 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* توسيط المحتوى في الصفحة */
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* الإطار الخارجي الأسود المطابق للصورة */
+        .outer-frame {
+            width: 94%;
+            max-width: 1200px;
+            min-height: 90vh;
+            border: 4px solid #000;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            padding: 20px 0;
+        }
+
+        /* محتوى الوسط */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1; /* يأخذ المساحة المتاحة للتوسيط */
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* صندوق الشعار (Logo) */
+        .logo-box {
+            width: 180px;
+            height: 180px;
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            margin-bottom: 25px;
+            /* إضافة ظل ناري */
+            box-shadow: 4px 4px 0px #ff6584;
+            transition: 0.3s;
+            /* مهم جداً: إخفاء أي جزء من الصورة يخرج عن الحدود */
+            overflow: hidden; 
+            padding: 10px; /* مسافة بسيطة بين الصورة والحدود */
+        }
+
+        .logo-box:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px #ff477e;
+        }
+
+        /* التعديل السحري لظهور الصورة بشكل صحيح */
+        .logo-box img {
+            max-width: 100%;  /* أقصى عرض هو عرض الصندوق */
+            max-height: 100%; /* أقصى ارتفاع هو ارتفاع الصندوق */
+            object-fit: contain; /* الحفاظ على أبعاد الصورة دون مطها */
+            display: block;
+        }
+
+        /* النصوص الموجودة في المنتصف */
+        .text-group {
+            margin-bottom: 30px;
+        }
+
+        .text-group h2 {
+            font-size: 24px;
+            font-weight: 900;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .text-group p {
+            font-size: 18px;
+            color: #555;
+            font-weight: 700;
+        }
+
+        /* مجموعة الأزرار */
+        .buttons-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap; /* لضمان ظهور الأزرار تحت بعض في الشاشات الصغيرةجداً */
+        }
+
+        .custom-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            border: 3px solid #000;
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+            cursor: pointer;
+            text-decoration: none;
+            /* ظل الزرار */
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s ease;
+        }
+
+        .custom-btn:hover {
+            transform: translate(-2px, -2px);
+            /* تغيير لون الظل والحدود عند التحويم (لمسة نارية) */
+            box-shadow: 6px 6px 0px #ff477e;
+            background: #fff0f3;
+            color: #ff477e;
+            border-color: #ff477e;
+        }
+
+        .custom-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* شريط الفوتر الوردي في الأسفل */
+        .footer-banner {
+            width: 100%;
+            background-color: #ffb6c1; /* اللون الوردي المحدد */
+            border-top: 3px solid #000;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 900;
+            color: #000;
+            margin-top: auto;
+        }
+
+        /* تحسين التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 600px) {
+            .outer-frame {
+                width: 98%;
+                margin: 10px auto;
+            }
+            .logo-box {
+                width: 140px;
+                height: 140px;
+            }
+            .text-group h2 { font-size: 20px; }
+            .custom-btn { font-size: 16px; padding: 10px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="outer-frame">
+        
+        <!-- مساحة فارغة علوية -->
+        <div></div>
+
+        <!-- المحتوى المركزي -->
+        <div class="main-content">
+            <div class="logo-box">
+                <!-- ضع رابط صورتك هنا مكان logo.png -->
+                <img src="logo.png" alt="شعار الموقع">
+            </div>
+
+            <div class="text-group">
+                <h2>نكد ما بعده نكد</h2>
+                <p>ما في حل وسط</p>
+            </div>
+
+            <div class="buttons-group">
+                <a href="#" id="tarray-btn" class="custom-btn" style="border-color: #ff477e; box-shadow: 6px 6px 0px #ff477e; background: #fff0f3;">زلمة؟</a>  
+                <a href="#" id="haya-btn" class="custom-btn">رجلة اعمال</a>
+        </div>
+
+        <!-- شريط الفوتر السفلي -->
+        <div class="footer-banner">
+            made by me and gemini
+        </div>
+
+    </div>
+
+
+
+   <script>
+    const tarrayBtn = document.getElementById('tarray-btn');
+    const hayaBtn = document.getElementById('haya-btn');
+    const mainContent = document.querySelector('.main-content');
+    
+    let tarrayScale = 1;
+    let hayaScale = 1;
+
+    tarrayBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (tarrayScale > 0.2) {
+            tarrayScale -= 0.15;
+            hayaScale += 0.2;
+            
+            tarrayBtn.style.transform = `scale(${tarrayScale})`;
+            hayaBtn.style.transform = `scale(${hayaScale})`;
+            tarrayBtn.style.boxShadow = `0 0 15px #ff477e`;
+            return;
+        }
+
+        mainContent.innerHTML = `
+            <div class="text-group" style="max-width: 600px; padding: 0 15px;">
+                <h2 style="color: #ff477e; margin-bottom: 15px; font-size: 22px;">انسحاب مبكر جداً!</h2>
+                <p style="font-size: 16px; line-height: 1.8; color: #333;">
+                    لا وحضرتك مفكر حالك برو باللعب؟ قاعد عم تخرب علينا الـ Combos وتضيع الرونك تبعنا بكل برود أعصاب وكأنه تعبنا لعبة في إيدك! عمرك بحياتك ما لعبت صح ولا كنت تيم ليدر بنعتمد عليه! روح العب زي البشر انسحبت من اول خيار!!!!!
+                </p>
+            </div>
+            <div class="buttons-group" style="margin-top: 30px;">
+                <a href="" class="custom-btn">إعادة المحاولة</a>
+            </div>
+        `;
+    });
+
+    hayaBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // تغيير المحتوى مع إضافة الـ div والصورة في الأعلى تماماً كما طلبت
+        mainContent.innerHTML = `
+            <div style="max-width: 100%; max-height: 100%; object-fit: contain; display: block; margin-bottom: 20px;">
+                <img src="1.jpg" alt="صورة توضيحية" style="max-width: 150px; border-radius: 10px; border: 2px solid #000;">
+            </div>
+            <div class="text-group" style="max-width: 600px; padding: 0 15px;">
+                <h2 style="color: #ff477e; margin-bottom: 15px; font-size: 22px;">المغامرة بدأت!</h2>
+                <p style="font-size: 16px; line-height: 1.8; color: #333;">
+                    واو.. منور الشاشة والله! وأخيراً قررت تحرك هالإصبعين وتكبس "هيا بنا"؟ بس على أساس شو بالضبط؟ مفكر حالك رح تكسر الدنيا ولا تدمر الفريق كالعادة بلمستك الخرافية؟! يا زلمة طاقم البوتات بيلعب أحسن منك، وجاي بكل ثقة تحط رجلك باللعبة وكأنك بروفيشنال! يلا فرجينا هالمهارات الوهمية وخلينا ننقهر من أول دقيقة!
+                </p>
+            </div>
+            <div class="buttons-group" style="margin-top: 20px;">
+                <a href="quiz.html" class="custom-btn">كمل يلا</a>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+
+</html>

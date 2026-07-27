@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهمة مستحيلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="index.html">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .outer-frame {
+            width: 94%;
+            max-width: 900px;
+            min-height: 85vh;
+            border: 4px solid #000;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .custom-btn {
+            padding: 12px 20px;
+            border: 3px solid #000;
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #000;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 4px 4px 0px #000;
+            transition: 0.2s ease;
+            text-decoration: none;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .custom-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #ff477e;
+            background: #fff0f3;
+            color: #ff477e;
+            border-color: #ff477e;
+        }
+
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background: #fff;
+            border: 4px solid #000;
+            width: 90%;
+            max-width: 450px;
+            padding: 25px 20px 20px 20px;
+            box-shadow: 6px 6px 0px #000;
+            border-radius: 8px;
+            position: relative;
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 22px;
+            font-weight: 900;
+            color: #000;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .close-modal:hover {
+            color: #d00000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نافذة التنبيه المنبثقة (Modal) -->
+    <div id="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" id="modal-x-btn">&times;</button>
+            <p style="font-size: 14px; font-weight: 900; color: #d00000; line-height: 1.6; margin: 15px 0 20px 0;">
+                لا وحضرتك قاعد متبسم وواثق من حالك؟ مفكر زر الاعادة هذا سحر رح يمسح كل الغباء اللي جاوبته بالسؤال الماضي؟! كل مرة رح تعيد من الأول ورح ترجع تعيد نفس الحركات الغبية! إنت عمرك ما رح تتعلم! ;(
+            </p>
+            <button id="modal-ok-btn" class="custom-btn" style="margin: 0 auto; padding: 8px 30px; font-size: 14px; background: #ff477e; color: #fff;">حسناً</button>
+        </div>
+    </div>
+
+    <div class="outer-frame" id="app-container">
+        <!-- المحتوى يتعبى تلقائياً من الـ JavaScript -->
+    </div>
+
+    <script>
+        const container = document.getElementById('app-container');
+        const modalOverlay = document.getElementById('modal-overlay');
+        let currentQuestionIndex = 1;
+
+        // دالة تحميل السؤال الأول
+        function loadQuizPage() {
+            currentQuestionIndex = 1;
+            container.innerHTML = `
+                <div style="width: 220px; height: 130px; border: 3px solid #000; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: 4px 4px 0px #ff6584;">
+                    <img src="watch.webp" alt="صورة الساعات" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.src='1.jpg'">
+                </div>
+
+                <div style="text-align: center; margin: 10px 0;">
+                    <h2 style="font-size: 20px; font-weight: 900; color: #222;">ايش أجمل ساعة بالنسبة لك؟</h2>
+                </div>
+
+                <div class="options-grid">
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد خفيف"
+                        data-text="الساعة اللي فوق عاليمن، بتشبه ثقبتك لما تحكيلي 'عادي مش زعلانة' وإنتِ مقلوبة للآخر وبدك ألف تحقيق عشان أعرف مالك."
+                        data-roast="بالله عليك هاد اختيارك؟ اخترت هاي الساعة عشان تطلعني أنا اللي مزعلتك وأنا اللي لازم أبرر وأراضي! ما شاء الله عليك، دايماً بتلاقوا طريقة تقلبوا فيها الطاولة وتخلوا حالكم الضحية، هاد إنتوا ما بتنطاقوا أبداً ساعة الزعل!"
+                        data-img="3.webp">
+                        1. الساعة اللي فوق عاليمن، بتشبه ثقبتك لما تحكيلي 'عادي مش زعلانة' وإنتِ مقلوبة للآخر وبدك ألف تحقيق عشان أعرف مالك.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد أثقل"
+                        data-text="الساعة اللي بالنص بالصف الثاني (كارتييه بسور جلد)، بذكرتني بكل مرة وعدتيني فيها 'دقيقة وجاهزة' وضليتني قاعد بستناكي ساعة كاملة تحت البيت."
+                        data-roast="شو هالباسيف أكرسف المستفز هاد؟ يعني ما لقيت غير تطلع طلعات وتفتح مواضيع قديمة عشان تنكد علي زيادة؟ جاي تعمل فيها المظلوم اللي بستنى، وكأنك إنت ما بتتاخر ولا عمرك غلطت! تفكير بيقرف بصراحة."
+                        data-img="7.webp">
+                        2. الساعة اللي بالنص بالصف الثاني (كارتييه بسور جلد)، بذكرتني بكل مرة وعدتيني فيها 'دقيقة وجاهزة' وضليتني قاعد بستناكي ساعة كاملة تحت البيت.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="الأكثر نكدًا"
+                        data-text="كل الساعات بالصورة، لأنهم بذكروني كيف الوقت بيطير وبيمشي ببطء شديد وبشكل مستفز بس نكون متخانقين ومش عم نحكي مع بعض."
+                        data-roast="واو، قمة الدراما والنكد المتبادل! يعني لازم تخلي القعدة كلها نكد بزيادة وتكبر الموضوع للآخر؟ ما شاء الله عليك ما أقدرك على نكش المشاكل واختراع طاقة سلبية من لا شيء، هاد إنتوا بارعين جداً بتحويل أبسط قعدة لجحيم!"
+                        data-img="17.jpg">
+                        3. كل الساعات بالصورة، لأنهم بذكروني كيف الوقت بيطير وبيمشي ببطء شديد وبشكل مستفز بس نكون متخانقين ومش عم نحكي مع بعض.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="الأقل نكدًا"
+                        data-text="ولا وحدة، لأن أجمل ساعة بحياتي هي الساعة اللي التقينا فيها... بس للأسف هاي الساعة شكلها خلصت ودخلنا بصداع وسلسلة نكد ما لها أول ولا آخر."
+                        data-roast="عاجبك حالك هسا لما نطيت على هاد الخيار؟ مفكر حالك رومانسية الشاشة وعم تذب علينا حكي حلو؟ طبعًا اخترتها عشان تهرب من الجواب الحقيقي وتلعبها صح، بس فكرك بهالكلمتين رح تمحي النكد اللي عملته من الصبح؟ ما أشطركم باللف والدوران أول ما تحسوا حالكم زنقتوا حالكم!"
+                        data-img="16.jpg">
+                        4. ولا وحدة، لأن أجمل ساعة بحياتي هي الساعة اللي التقينا فيها... بس للأسف هاي الساعة شكلها خلصت ودخلنا بصداع وسلسلة نكد ما لها أول ولا آخر.
+                    </button>
+                </div>
+                <div></div>
+            `;
+            attachOptionListeners();
+        }
+
+        // دالة تحميل السؤال الثاني
+        function loadSecondQuestion() {
+            currentQuestionIndex = 2;
+            container.innerHTML = `
+                <div style="width: 220px; height: 130px; border: 3px solid #000; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: 4px 4px 0px #ff6584;">
+                    <img src="princess.webp" alt="صورة الأميرات" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.src='1.jpg'">
+                </div>
+
+                <div style="text-align: center; margin: 10px 0;">
+                    <h2 style="font-size: 20px; font-weight: 900; color: #222;">اي اميرة هي الاجمل في الصورة؟</h2>
+                </div>
+
+                <div class="options-grid">
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد أثقل"
+                        data-text="سنو وايت (اللي بتوكل التفاحة)؛ بتذكريني فيها لما تطلبي مني أعمل أكلك المفضل، بس ما يعجبك وتظلي تنكدي علي طول الليل لأنه الأكل مش زابط على مزاجك."
+                        data-roast="إيش هذا؟ يعني أنا سلبية ونكادية للدرجة هاي؟ ما لقيت غير قصة التفاحة المسمومة لتشبهني فيها وتحسسني إني أنا اللي سممت بدنك وأكلك؟ جاي تعمل فيها الضحية اللي بتحاول ترضيني وأنا نكدية، وكأنك إنت الملاك البريء اللي عمره ما غلط! تفكير مستفز بصراحة."
+                        data-img="5.jpg">
+                        سنو وايت (اللي بتوكل التفاحة)؛ بتذكريني فيها لما تطلبي مني أعمل أكلك المفضل، بس ما يعجبك وتظلي تنكدي علي طول الليل لأنه الأكل مش زابط على مزاجك.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="الأقل نكدًا"
+                        data-text="ولا وحدة، لأنك أنتِ الأميرة الوحيدة بحياتي."
+                        data-roast="أوه، يا عيني على الرومانسية المبتذلة! ما أشطركم بهالحكي الحلو لما تكونوا خايفين توقعوا بمصيبة. بس فكرك كلمتين زي هيك رح تمسح كل المواقف اللي بتعاملني فيها كأني وحدة من الجواري مش أميرة قلبك؟ يا رجال، بطّلوا هالحركات المكشوفة، أنتوا بس بدكم تخلصوا من الموقف بأقل خساير!"
+                        data-img="2.jpg">
+                        ولا وحدة، لأنك أنتِ الأميرة الوحيدة بحياتي.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="الأكثر نكدًا"
+                        data-text="ولا وحدة فيهم، لأنه ولا واحدة بتمثل قصة حب حقيقية من الواقع، كلهن خيال وبحكوا عن قصص مستحيلة، وإحنا واقعنا معقد وما فيه أمراء إلا بالحكايات."
+                        data-roast="واو، قمة التشاؤم والسواد والنظرة القاتمة! يعني حتى لما نسألك عن أميرات بتدخلنا بجوّ النكد والواقعية المملة؟ ما شاء الله عليك ما أقدرك على تحويل أي لحظة مرحة لجلسة إحباط ونقد. هاد إنتوا بارعين جداً بتحويل أبسط الأشياء لأسئلة وجودية تخلي الواحد يتحسّر على حاله وعلى أيامه الجاية معك!"
+                        data-img="6.jpg">
+                        ولا وحدة فيهم، لأنه ولا واحدة بتمثل قصة حب حقيقية من الواقع، كلهن خيال وبحكوا عن قصص مستحيلة، وإحنا واقعنا معقد وما فيه أمراء إلا بالحكايات.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد خفيف"
+                        data-text="الأميرة ميريدا (اللي شعرها أحمر ومنكوش)؛ بتذكريني فيها لما تقرري فجأة تروحي حفلة وإنتي مش عامله شعرك وبدك تبهدليني لأنه ما مدحتك!"
+                        data-roast="بالله عليك، هاد اللي طلع معك؟ يعني أنا ميريدا، المشهورة بالعصبية والعناد؟ اخترت هالصفة بالذات عشان تطلعني أنا اللي 'منكوشة' ومزاجية، مش هيك؟ ما شاء الله عليك، دائماً بتعرف كيف تلف وتدور عشان تطلعني أنا الغلطانة والمقصرة بحقي، هاد إنتوا ما بتنطاقوا بأسلوبكم!"
+                        data-img="4.webp">
+                        الأميرة ميريدا (اللي شعرها أحمر ومنكوش)؛ بتذكريني فيها لما تقرري فجأة تروحي حفلة وإنتي مش عامله شعرك وبدك تبهدليني لأنه ما مدحتك!
+                    </button>
+                </div>
+                <div></div>
+            `;
+            attachOptionListeners();
+        }
+
+        // دالة تحميل السؤال الثالث
+        function loadThirdQuestion() {
+            currentQuestionIndex = 3;
+            container.innerHTML = `
+                <div style="width: 220px; height: 130px; border: 3px solid #000; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: 4px 4px 0px #ff6584;">
+                    <img src="girl.webp" alt="صورة البنت الزعلانة" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.src='1.jpg'">
+                </div>
+
+                <div style="text-align: center; margin: 10px 0;">
+                    <h2 style="font-size: 20px; font-weight: 900; color: #222;">ليش البنت جالسة على الكنباية ومبينة زعلانة؟</h2>
+                </div>
+
+                <div class="options-grid">
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد أشد 80%"
+                        data-text="إلها فترة بتحاول توصللك إحساس معين، بس إنتَ مش فاهم ولا حاسس عليها، ومستفز برودك، وقررت تنسحب من المحادثة كلها وتجلس لحالها."
+                        data-roast="أوه، إنتَ فاهم عليّ؟! يا عيني على الفطنة! طيب لو عارف إنك 'مش فاهم'، بدل ما تتفلسف، ليش ما حاولت تفهمني أو تحسّ عليّ؟ بدل ما تضل بارد مثل الثلج! أنتوا الرجال بتضلوا تتجاهلوا إحساسنا لحد ما ننفجر، وبعدين بتيجوا تلومونا! نكد بزيادة!"
+                        data-img="11.jpg">
+                        إلها فترة بتحاول توصللك إحساس معين، بس إنتَ مش فاهم ولا حاسس عليها، ومستفز برودك، وقررت تنسحب من المحادثة كلها وتجلس لحالها.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد خفيف 30%"
+                        data-text="تلاقيها متخانقة مع صديقتها، وحاسة حالها مظلومة بس ما بدها تروح تعتذر."
+                        data-roast="واو، بجد شكراً على التحليل النفسي العميق! مفكر حالك عالم جرايم بس شفت الصورة؟ طيب حتى لو صحيح، أنا حرة مشاعري! شو دخلك إنتَ أساساً؟ ولا بتحاول تطلعني أنا الغلطانة عشان تخلص من الموضوع؟ يا ريتك سكتت بدل هالفلسفة!"
+                        data-img="8.webp">
+                        تلاقيها متخانقة مع صديقتها، وحاسة حالها مظلومة بس ما بدها تروح تعتذر.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="الأكثر نكدًا 100%"
+                        data-text="أصلاً القعدة هاي بتشبه كتير مرات كنت إنتَ السبب بزعلي فيها، ومن كثر ما جرحتني ما عاد عندي طاقة لا للكلام ولا للعتاب."
+                        data-roast="واو، لفت الموضوع عليك وطلعت إنتَ الضحية! ما شاء الله عليك، ما أقدرك على لعب دور المظلوم! يعني لازم تخلي الجلسة كلها نكد ودراما وتفتح لي جروح قديمة؟ هاد إنتوا بارعين جداً بتحويل أي لحظة صمت لاتهام مباشر وتحميلنا المسؤولية! الله يسامحني بس!"
+                        data-img="12.webp">
+                        أصلاً القعدة هاي بتشبه كتير مرات كنت إنتَ السبب بزعلي فيها، ومن كثر ما جرحتني ما عاد عندي طاقة لا للكلام ولا للعتاب.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد أثقل 55%"
+                        data-text="شايفة رنجة عالمقلاية هناك؟ تلاقيها حاسّة بريحة الأكل عايمة بالشقة ومستفزة، ونفسيتها تعبت من الريحة."
+                        data-roast="بالله عليك، هاد تفسيرك؟ اخترت ريحة الأكل عشان تطلعني سطحية وبتهتم بتفاهات وما بتقدر تعبي؟ ما شاء الله عليك، إنتَ دائماً بتصغّر المواضيع وتفهمني غلط عشان تثبت إني أنا 'النكدية'. تفكيرك بيقرف!"
+                        data-img="9.webp">
+                        شايفة رنجة عالمقلاية هناك؟ تلاقيها حاسّة بريحة الأكل عايمة بالشقة ومستفزة، ونفسيتها تعبت من الريحة.
+                    </button>
+                </div>
+                <div></div>
+            `;
+            attachOptionListeners();
+        }
+
+        // دالة تحميل السؤال الرابع
+        function loadFourthQuestion() {
+            currentQuestionIndex = 4;
+            container.innerHTML = `
+                <div style="width: 220px; height: 130px; border: 3px solid #000; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: 4px 4px 0px #ff6584;">
+                    <img src="whats today.webp" alt="صورة التقويم" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.src='1.jpg'">
+                </div>
+
+                <div style="text-align: center; margin: 10px 0;">
+                    <h2 style="font-size: 20px; font-weight: 900; color: #222;">هل بتتوقع انه في شي انت ناسيه؟</h2>
+                </div>
+
+                <div class="options-grid">
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد أثقل 60%"
+                        data-text="ناسي وعد وعدتني فيه قبل شهرين وضليت تماطل لحد ما نسيت الموضوع بالكامل."
+                        data-roast="يا سلام! بكل برود بتحكيلي ناسيه؟ وكأنه الوعود عندك حبر عالبلاك! بتضل توعد وتمنّي لحد ما يخلص الشهر وتعمل حالك أطرش وما بتسمع. أسلوبك بالمماطلة والتهرب مقرف بصراحة!"
+                        data-img="14.webp">
+                        ناسي وعد وعدتني فيه قبل شهرين وضليت تماطل لحد ما نسيت الموضوع بالكامل.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="الأكثر نكدًا 100%"
+                        data-text="ناسي إنت مين ومع مين قاعد، وبتتعامل معي كأني شخص غريب ما بيعني لك أي إشي بالدنيا."
+                        data-roast="واو! قمة الضياع والجحود! جاي تسألني شو ناسيه وإنت أساساً ناسي وجودي وكل تفصيلة حلوة جمعتنا! ما شاء الله عليك، ما أقدرك على إلغاء مشاعري وتهميشي بكل صلافة. هاد إنتوا بارعين جداً بإنكم تحسسونا إنا ولا شي بحياتكم!"
+                        data-img="10.jpg">
+                        ناسي إنت مين ومع مين قاعد، وبتتعامل معي كأني شخص غريب ما بيعني لك أي إشي بالدنيا.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد خفيف 35%"
+                        data-text="ناسي تاريخ ذكرى أول طلعة إلنا، ومفكر إنه مجرد يوم عادي."
+                        data-roast="طبعاً، شو الواحد بستنى منكم غير النسيان! بتركضوا ورا شغلكم وأصحابكم وبتنسوا أهم التواريخ اللي بتعنيلي. بس لو أنا نسيت تاريخ ميلادك كنت عملتلي قصة وشوفت الويل! ما أشطركم بالتطنيش وتبرير الغلط!"
+                        data-img="13.webp">
+                        ناسي تاريخ ذكرى أول طلعة إلنا، ومفكر إنه مجرد يوم عادي.
+                    </button>
+
+                    <button class="quiz-option custom-btn" style="text-align: right;"
+                        data-level="نكد أشد 85%"
+                        data-text="ناسي شو أكثر شي بيكفيني ويضايقني، وكل مرة بترجع بتعيد نفس الحركة اللي بتستفزني وكأنك بتتعمد!"
+                        data-roast="يعني المشكلة مش إنك ناسي، المشكلة إنك أصلاً مش مهتم تتذكر! لو بتحبني بجد وبتهتم لأمري، ما كنت نسيت الشغلات اللي بتكسر خاطري. بس همكم حالكم وبس، ما بيهمكم إذا حكيك جرحني ولا لأ!"
+                        data-img="15.webp">
+                        ناسي شو أكثر شي بيكفيني ويضايقني، وكل مرة بترجع بتعيد نفس الحركة اللي بتستفزني وكأنك بتتعمد!
+                    </button>
+                </div>
+                <div></div>
+            `;
+            attachOptionListeners();
+        }
+
+        // دالة الصفحة النهائية
+        function loadFinalPage() {
+            container.innerHTML = `
+                <div style="width: 220px; height: 130px; border: 3px solid #000; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: 4px 4px 0px #ff6584;">
+                    <img src="end.webp" alt="صورة النهاية" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.src='1.jpg'">
+                </div>
+
+                <div style="text-align: center; margin: 15px 10px;">
+                    <p style="font-size: 15px; font-weight: 700; color: #333; line-height: 1.6; background: #fff0f3; padding: 15px; border-radius: 6px; border: 2px dashed #ff477e;">
+                        "عارف شو المشكلة؟ إنه الواحد من كثر ما انصدم وانهشمت روحه من هالفشل المتكرر، صار يقعد مع حاله يصفن بالسقف ويضحك ضحكة صفرة زي المجانين، يحكي بقلبه: 'يا زلمة إنت حتى الفشل ما زبط معاك زي العالم والناس، يا دوبك فاشل بدرجة متردد وبلا هوية!'، يعني الواحد لا هو اللي نجح وارتتاح، ولا هو اللي عرف يفشل بطريقة محترمة تخلي الواحد يشفق عليه، صفينا عبارة عن مسخرة ما لها طعم ولا لون، بس شاطرين نعد خيباتنا وندور على نكد جديد نشغل حالنا فيه!"
+                    </p>
+                </div>
+
+                <div style="width: 100%; display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+                    <iframe width="100%" height="315" style="max-width: 300px; border: 3px solid #000; border-radius: 8px; box-shadow: 4px 4px 0px #ff6584;" src="https://www.youtube.com/embed/IVAjM7XXI54" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <h2 style="font-size: 26px; font-weight: 900; color: #d00000; margin-top: 15px; text-align: center;">فااااااااااااااشل</h2>
+                </div>
+
+                <div style="display: flex; width: 100%; max-width: 500px; justify-content: center; margin-top: 10px;">
+                    <a href="index.html"  class="custom-btn" style="width: 100%; max-width: 300px; padding: 12px; font-size: 16px; background: #ff477e; color: #fff; text-align: center; text-decoration: none;">العودة إلى الصفحة الرئيسية</a>
+                </div>
+            `;
+            document.getElementById('restart-final-btn').addEventListener('click', function(ev) {
+                ev.preventDefault();
+                loadQuizPage();
+            });
+        }
+
+        // ربط الأحداث بالأزرار
+        function attachOptionListeners() {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const level = this.getAttribute('data-level');
+                    const text = this.getAttribute('data-text');
+                    const roast = this.getAttribute('data-roast');
+                    const imgSrc = this.getAttribute('data-img');
+                    loadResultPage(level, text, roast, imgSrc);
+                });
+            });
+        }
+
+        // دالة تحميل صفحة النتيجة المشتركة لجميع الأسئلة
+        function loadResultPage(level, text, roast, imgSrc) {
+            container.innerHTML = `
+                <div style="max-width: 650px; padding: 0 10px; text-align: center; width: 100%;">
+                    <h2 style="font-size: 18px; color: #ff477e; margin-bottom: 6px; font-weight: 900;">مستوى النكد: [ ${level} ]</h2>
+                    <p style="font-size: 14px; font-weight: 700; color: #333; line-height: 1.5; margin-bottom: 12px; background: #fff0f3; padding: 8px; border-radius: 6px; border: 2px dashed #ff477e;">
+                        "${text}"
+                    </p>
+
+                    <div style="margin: 10px 0; text-align: center;">
+                        <img src="${imgSrc}" alt="صورة البهدلة" style="max-width: 100%; max-height: 140px; border-radius: 6px; border: 2px solid #000; object-fit: contain;" onerror="this.style.display='none';">
+                    </div>
+
+                    <div style="border-top: 2px solid #000; padding-top: 8px; margin-top: 8px;">
+                        <h3 style="font-size: 15px; color: #d00000; margin-bottom: 4px; font-weight: 900;">الـبـهـدلـة:</h3>
+                        <p style="font-size: 13px; color: #444; line-height: 1.4;">${roast}</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; width: 100%; max-width: 500px; justify-content: center; margin-top: 15px;">
+                    <a href="#" id="retry-btn" class="custom-btn" style="flex: 1; padding: 10px 15px; font-size: 14px;">تحاول مرة ثانية</a>
+                    <a href="#" id="next-q-btn" class="custom-btn" style="flex: 1; padding: 10px 15px; font-size: 14px; background: #ff477e; color: #fff;">يلا نشوف ايش رح يطلع منك كمان</a>
+                </div>
+            `;
+
+            // إظهار نافذة التنبيه عند المحاولة مرة ثانية
+            document.getElementById('retry-btn').addEventListener('click', function(ev) {
+                ev.preventDefault();
+                modalOverlay.style.display = 'flex';
+            });
+
+            // الانتقال للسؤال التالي أو الصفحة النهائية
+            document.getElementById('next-q-btn').addEventListener('click', function(ev) {
+                ev.preventDefault();
+                if (currentQuestionIndex === 1) {
+                    loadSecondQuestion();
+                } else if (currentQuestionIndex === 2) {
+                    loadThirdQuestion();
+                } else if (currentQuestionIndex === 3) {
+                    loadFourthQuestion();
+                } else if (currentQuestionIndex === 4) {
+                    loadFinalPage();
+                }
+            });
+        }
+
+        // إغلاق النافذة المنبثقة وإعادة نفس السؤال
+        function closeModalAndRestart() {
+            modalOverlay.style.display = 'none';
+            if (currentQuestionIndex === 1) {
+                loadQuizPage();
+            } else if (currentQuestionIndex === 2) {
+                loadSecondQuestion();
+            } else if (currentQuestionIndex === 3) {
+                loadThirdQuestion();
+            } else if (currentQuestionIndex === 4) {
+                loadFourthQuestion();
+            }
+        }
+
+        document.getElementById('modal-ok-btn').addEventListener('click', closeModalAndRestart);
+        document.getElementById('modal-x-btn').addEventListener('click', closeModalAndRestart);
+
+        // بداية التطبيق بالسؤال الأول
+        loadQuizPage();
+    </script>
+
+</body>
+</html>
